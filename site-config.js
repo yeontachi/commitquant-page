@@ -22,6 +22,6 @@ window.CQ_CONFIG = {
     {id:7, name:"Sungkyunkwan University", row:2, logo:"assets/logos/skku-emblem.jpg"}
   ],
   paperUrl: "",
-  codeUrl: "",
+  codeUrl: "https://github.com/yeontachi/CommitQuant",
   bibtex: ""
 };
