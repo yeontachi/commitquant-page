@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="CommitQuant: Commitment-Aware Quantization for Multimodal Diffusion Language Models.">
+  <meta name="theme-color" content="#86001f">
+  <title>CommitQuant · Commitment-Aware Quantization</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('hero-motion-pending');
+      setTimeout(() => document.documentElement.classList.remove('hero-motion-pending'), 4000);
+    }
+  </script>
+  <script src="appendix-results.js" defer></script>
+  <script src="demo-data.js" defer></script>
+  <script src="site-config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="hero-motion.js" defer></script>
+  <script src="replay.js" defer></script>
+  <script src="graph-motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#main" aria-label="CommitQuant home">Commit<span>Quant</span><span class="brand-mark" aria-hidden="true">■</span></a>
+    <nav aria-label="Main navigation"><a href="#replay">Demo</a><a href="#efficiency">Efficiency</a><a href="#abstract">Abstract</a><a href="#contributions">Contributions</a><a href="#performance">Performance</a><a href="#method">Method</a><a href="#discussion">Discussion</a><a href="#results">Results</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1><span class="paper-name">CommitQuant:</span> Commitment-Aware Quantization<br> for Multimodal Diffusion Language Models</h1>
+      <div id="authors" class="authors" hidden></div>
+      <div id="affiliations" class="affiliations" hidden></div>
+      <div id="hero-resource-links" class="hero-actions paper-links" aria-label="Research links"><button class="button primary" type="button" disabled>Paper Link</button><button class="button" type="button" disabled>Code</button></div>
+    </section>
+
+    <section class="replay-section wrap illustrative-demo" id="replay" aria-labelledby="replay-title">
+      <div class="section-heading"><div><p class="eyebrow">WATCH THE DECISIONS</p><h2 id="replay-title">Same input.<br>Different commitments.</h2></div><p>FP and CommitQuant stay aligned. The quantized baseline starts on the same path, then changes its wording and commitment order.</p></div>
+      <div class="demo-shell">
+        <div class="demo-input">
+          <img id="demo-image" src="assets/flag-demo.jpg" alt="An American flag above buildings under a cloudy sky" width="2048" height="1536">
+          <div class="demo-input-copy"><span class="demo-kind">Illustrative replay</span><p class="small-label">PROMPT</p><h3 id="demo-prompt">Describe the image</h3></div>
+        </div>
+        <div class="demo-progress"><span class="mono">Step <output id="demo-step">0</output> / <span id="demo-max">16</span></span><span id="demo-phase" aria-live="polite">All positions masked</span><span class="demo-rate" id="demo-rate">Up to 2 words per step</span></div>
+        <div id="demo-lanes" class="demo-lanes"></div>
+        <div class="demo-bottom"><div class="demo-controls"><button class="button compact primary" id="demo-play" type="button" aria-pressed="false">Play</button><button class="button compact" id="demo-restart" type="button">Restart</button><label class="sr-only" for="demo-range">Illustrative decoding step</label><input id="demo-range" type="range" min="0" max="16" value="0" step="1"></div><div class="demo-legend"><span><i class="demo-key masked"></i>Masked</span><span><i class="demo-key same"></i>Same word &amp; step</span><span><i class="demo-key reordered"></i>Different commit order</span><span><i class="demo-key changed"></i>Different word</span><span><i class="demo-key outlined"></i>Newly committed</span></div></div>
+      </div>
+    </section>
+
+    <section class="efficiency-section" id="efficiency" aria-labelledby="efficiency-title"><div class="wrap">
+      <div class="research-heading"><p class="eyebrow">EFFICIENCY</p><h2 id="efficiency-title">Less GPU memory.<br>Faster generation.</h2><p>Memory use and generation time compared with full precision.</p></div>
+      <figure class="efficiency-figure"><button type="button" class="figure-preview" data-figure="assets/figures/efficiency-overview.svg" data-title="CommitQuant efficiency: peak VRAM and generation latency" aria-label="Enlarge efficiency graphs"><img src="assets/figures/efficiency-overview.svg" alt="Normalized peak VRAM and generation latency for LLaDA-V, LaViDa-LLaDA and LaViDa-Dream. VRAM reduction ratios are 1.72, 2.11 and 1.45 times; generation speedups are 1.73, 1.57 and 1.28 times." width="612" height="288" loading="lazy"><span class="figure-expand">Enlarge</span></button><figcaption>Lower is better.</figcaption></figure>
+    </div></section>
+
+    <section class="abstract-section wrap" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="abstract-copy">
+        <p>Multimodal diffusion language models (MDLMs) incur substantial inference costs from long visual contexts and iterative denoising. Low-bit quantization can reduce inference costs, but its errors can alter position–token decisions (i.e., commitments), thereby changing subsequent denoising states. Loss gradients used to estimate modality sensitivity in autoregressive multimodal quantization are insufficient to guarantee the stability of these commitments. Our analysis shows that, within the same MDLM, visual-token features exhibit smaller loss-gradient magnitudes but greater quantization-induced commitment discrepancy than textual-token features. This mismatch motivates <strong>CommitQuant</strong>, a two-stage post-training quantization framework that targets full-precision (FP) commitment preservation. Our proposed method first calibrates decoder blocks using reconstruction weighted by modality-specific commitment discrepancies. To further align the predictions that drive commitments, we then jointly refine quantization parameters across blocks by minimizing KL divergence between FP and quantized token distributions at masked response positions under identical inputs. Across three MDLMs and seven benchmarks, CommitQuant outperforms evaluated W4A4 baselines on average, improving MMMU by up to 1.33 percentage points over FlatQuant and achieving a 1.73× generation speedup over FP for LLaDA-V-8B on an NVIDIA A100 GPU.</p>
+      </div>
+    </section>
+
+    <section class="contributions-section" id="contributions" aria-labelledby="contributions-title"><div class="wrap">
+      <div class="research-heading"><h2 id="contributions-title">Key Contributions</h2><p>Measure commitment sensitivity. Refine the predictions behind each decision.</p></div>
+      <div class="contribution-grid">
+        <article class="contribution-card">
+          <p class="contribution-label">MODALITY-AWARE COMMITMENT CALIBRATION</p>
+          <h3>Measure sensitivity through commitments.</h3>
+          <p class="contribution-copy">Visual features exhibit smaller loss gradients, yet their quantization errors cause greater commitment discrepancy than textual features. This mismatch motivates <strong>MAC</strong>: use modality-specific commitment discrepancies to set reconstruction weights, then calibrate decoder blocks around the decisions they affect.</p>
+          <figure class="contribution-figure"><button type="button" class="figure-preview" data-figure="assets/figures/modality-sensitivity.svg" data-title="Loss gradients and commitment discrepancy" aria-label="Enlarge modality sensitivity comparison"><img src="assets/figures/modality-sensitivity.svg" alt="Loss-gradient sensitivity ranks vision below text, while commitment discrepancy ranks vision above text." width="707" height="268" loading="lazy"><span class="figure-expand">Enlarge</span></button></figure>
+          <p class="contribution-takeaway">Commitment discrepancy guides the relative priority of visual and textual reconstruction.</p>
+        </article>
+        <article class="contribution-card">
+          <p class="contribution-label">MASKED-TOKEN KL REFINEMENT</p>
+          <h3>Align the predictions that drive commitments.</h3>
+          <p class="contribution-copy">After MAC, <strong>MKR</strong> aligns masked-token predictions with FP using KL divergence, further improving exact commitment agreement.</p>
+          <figure class="contribution-figure"><button type="button" class="figure-preview" data-figure="assets/figures/commitment-agreement.svg" data-title="Commitment agreement ablation" aria-label="Enlarge commitment agreement ablation"><img src="assets/figures/commitment-agreement.svg" alt="Commitment agreement ablation: baseline 51.76%, MAC 58.69%, MKR 57.52%, and MAC with MKR 61.72%." width="612" height="288" loading="lazy"><span class="figure-expand">Enlarge</span></button></figure>
+          <p class="contribution-takeaway"><strong>51.76% → 61.72%</strong><span>Mean exact commitment agreement · +9.96 pp over Baseline.</span></p>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="performance-section wrap" id="performance" aria-labelledby="performance-title">
+      <div class="research-heading"><h2 id="performance-title">Performance Overview</h2><p>Strong multimodal performance with low-bit inference.</p></div>
+      <figure class="performance-figure"><button type="button" class="figure-preview" data-figure="assets/figures/performance-overview.svg" data-title="Performance across seven multimodal benchmarks" aria-label="Enlarge benchmark radar plots"><img src="assets/figures/performance-overview.svg" alt="Radar plots comparing FP, QuaRot, SpinQuant, FlatQuant and CommitQuant across seven benchmarks on LaViDa-LLaDA-8B and LLaDA-V-8B." width="711" height="347" loading="lazy"><span class="figure-expand">Enlarge</span></button></figure>
+      <div class="performance-highlights"><div><strong>99.86<span>%</span></strong><p>Average performance retained vs FP</p><span>LaViDa-LLaDA</span></div><div><strong>+1.33<span> pp</span></strong><p>MMMU improvement over FlatQuant</p><span>LLaDA-V</span></div><div><strong>1.73<span>×</span></strong><p>Generation speedup over FP</p><span>LLaDA-V</span></div></div>
+    </section>
+
+    <section class="method-overview-section" id="method" aria-labelledby="method-title"><div class="wrap">
+      <div class="research-heading"><h2 id="method-title">Method Overview</h2><p>CommitQuant first calibrates decoder blocks using commitment-aware reconstruction (MAC), then jointly refines masked-token predictions with KL divergence (MKR). Both stages use response-only masked calibration inputs (ROMC).</p></div>
+      <figure class="method-overview-figure"><button class="figure-preview" type="button" data-figure="assets/figures/method-overview-original.svg" data-title="CommitQuant: original Method Overview" aria-label="Enlarge original Method Overview"><img src="assets/figures/method-overview-original.svg" alt="Original CommitQuant framework: (a) Response-Only Masked Calibration, (b) Modality-Aware Commitment Calibration with block-wise weighted reconstruction, and (c) Masked-Token KL Refinement across decoder blocks." width="1531" height="503" loading="lazy"><span class="figure-expand">Enlarge</span></button></figure>
+    </div></section>
+
+
+
+
+    <section class="discussion-section wrap" id="discussion" aria-labelledby="discussion-title">
+      <div class="research-heading"><p class="eyebrow">DISCUSSION</p><h2 id="discussion-title">What Matters for MDLLM Quantization?</h2><p>Small loss changes do not guarantee stable commitments.<br>Measure the decisions that shape the next denoising state.</p></div>
+      <div class="discussion-theory">
+        <p class="discussion-premise">A direction can leave CE unchanged to first order while reducing the selection margin:</p>
+        <div class="discussion-direction"><math display="block" aria-label="Gradient of loss transposed times d equals zero, while gradient of margin transposed times d is less than zero"><mrow><msup><mrow><mo stretchy="false">(</mo><msub><mo>∇</mo><mi>h</mi></msub><mi>ℒ</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.5em"/><msup><mrow><mo stretchy="false">(</mo><msub><mo>∇</mo><mi>h</mi></msub><mi>m</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mi>⊤</mi></msup><mi>d</mi><mo>&lt;</mo><mn>0</mn></mrow></math></div>
+        <div class="discussion-bounds">
+          <div><h3>CE changes only quadratically</h3><math display="block" aria-label="Absolute loss change is bounded by one half B L epsilon squared"><mrow><mo stretchy="false">|</mo><mi>ℒ</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mi>ε</mi><mi>d</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ℒ</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>B</mi><mi>ℒ</mi></msub><msup><mi>ε</mi><mn>2</mn></msup></mrow></math></div>
+          <div><h3>The selection margin can cross zero</h3><math display="block" aria-label="Perturbed selection margin is bounded by its original value plus a negative linear term and a quadratic remainder"><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mi>ε</mi><mi>d</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>m</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi><msup><mrow><mo stretchy="false">(</mo><msub><mo>∇</mo><mi>h</mi></msub><mi>m</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mi>⊤</mi></msup><mi>d</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>B</mi><mi>m</mi></msub><msup><mi>ε</mi><mn>2</mn></msup></mrow></math></div>
+        </div>
+        <p class="discussion-math-note">Here, ℒ is masked-token CE and <em>m = c<sub>i</sub> − c<sub>j</sub></em> is the confidence margin at the selection cutoff. Under the paper’s local smoothness assumptions, a negative margin bound changes the selected positions even when the CE change is small.</p>
+      </div>
+      <figure class="discussion-figure"><button type="button" class="figure-preview" data-figure="assets/figures/commitment-stability.svg" data-title="CE sensitivity and commitment stability" aria-label="Enlarge CE sensitivity and commitment stability graphs"><img src="assets/figures/commitment-stability.svg" alt="Left: measured quantization errors orthogonal to the CE gradient can change commitments despite small CE changes. Right: Vision has a lower mean absolute CE gradient but higher mean commitment discrepancy than Text." width="892" height="393" loading="lazy"><span class="figure-expand">Enlarge</span></button><figcaption><p><strong>Small CE change. Different commitments.</strong> The surface shows commitment changes under CE-gradient-orthogonal quantization errors.</p><p><strong class="vision-emphasis">Vision: smaller gradient, greater discrepancy.</strong> The modality means expose a sensitivity ranking that CE gradients alone can miss.</p></figcaption></figure>
+      <p class="discussion-takeaway"><strong>Takeaway</strong> Commitment discrepancy directly measures changes in the denoising decisions that loss gradients may overlook.</p>
+    </section>
+    <section class="main-results-section wrap" id="results" aria-labelledby="results-title">
+      <div class="research-heading"><h2 id="results-title">Main Results</h2><p>Full comparison across three models and both LaViDa configurations.</p></div>
+      <div class="main-table-card">
+        <div class="main-table-header"><span>COMPLETE RESULTS · APPENDIX TABLE 6</span><p>3 models · 5 configurations · 9 methods</p></div>
+        <div class="table-scroll" role="region" aria-label="Main benchmark results" tabindex="0"><table id="benchmark-table"><caption class="sr-only">Complete appendix benchmark results for three models, five configurations, and nine methods</caption><thead><tr><th scope="col">Method</th><th scope="col">MMMU<span>Acc. ↑</span></th><th scope="col">MME<span>P + C ↑</span></th><th scope="col">AI2D<span>Acc. ↑</span></th><th scope="col">MMStar<span>Avg. ↑</span></th><th scope="col">POPE<span>F1 ↑</span></th><th scope="col">TextVQA<span>VQA ↑</span></th><th scope="col">SEED-I<span>Acc. ↑</span></th><th scope="col">Avg.<span>Rel. (%) ↑</span></th></tr></thead></table></div>
+        <div class="main-table-note"><p><strong>Bold</strong>: best quantized result. <span class="table-ours-key"></span> CommitQuant (ours)</p><p>All quantized models use W4A4KV16. Avg.: mean of per-benchmark score ratios to the corresponding FP model (%).</p><p>DLLMQuant++: QuaRot-based variant. ∗: paper-based reimplementations. Dashes indicate unreported results.</p></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-dialog-title"><div class="figure-dialog-header"><h2 id="figure-dialog-title">Research figure</h2><div class="figure-dialog-actions"><a class="button compact" id="figure-pdf" href="assets/figures/performance-overview.pdf" target="_blank" rel="noopener">Original PDF</a><button type="button" class="button compact" id="close-figure">Close</button></div></div><div class="figure-dialog-body"><img id="expanded-figure" alt=""></div></dialog>
+  <footer class="site-footer wrap"><a class="wordmark" href="#main">Commit<span>Quant</span></a><p>Commitment-Aware Quantization for Multimodal Diffusion Language Models</p><a href="#main">Back to top</a></footer>
+  <noscript><p class="noscript wrap">Enable JavaScript to view benchmark scores and replay generation. The abstract and method figures remain available above.</p></noscript>
+</body>
+</html>
