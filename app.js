@@ -61,7 +61,7 @@
   };
   $('hero-resource-links').innerHTML = [['Paper Link',config.paperUrl,'paper'],['Code',config.codeUrl,'code']].map(([label,value,icon])=>{
     const url=safeUrl(value),content=`${resourceIcons[icon]}<span>${label}</span>`,className=`button${icon==='paper'?' primary':''}`;
-    return url ? `<a class="${className}" href="${escape(url)}" rel="noopener">${content}</a>` : `<button class="${className}" type="button" disabled title="Link will be added later">${content}</button>`;
+    return url ? `<a class="${className}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${content}</a>` : `<button class="${className}" type="button" disabled title="Link will be added later">${content}</button>`;
   }).join('');
   renderResults();
 })();
