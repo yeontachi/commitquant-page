@@ -3,14 +3,14 @@
 window.CQ_CONFIG = {
   authors: [
     {name:"Jaehyuk Yeon", affiliations:[1], row:1},
-    {name:"Donghyun Lee", affiliations:[2], row:1},
-    {name:"Zhuowei Li", affiliations:[3], row:1},
-    {name:"Linghan Xu", affiliations:[4], marker:"†", row:1},
-    {name:"Xi Xiao", affiliations:[5], row:1},
-    {name:"Kyujin Shim", affiliations:[6], row:2},
-    {name:"Taeho Hwang", affiliations:[6], row:2},
-    {name:"Sungeun Hong", affiliations:[7], row:2},
-    {name:"Youngeun Kim", affiliations:[1], marker:"*", row:2}
+    {name:"Donghyun Lee", affiliations:[2], row:1, url:"https://donghyunli.github.io/"},
+    {name:"Zhuowei Li", affiliations:[3], row:1, url:"https://lzvv123456.github.io/"},
+    {name:"Linghan Xu", affiliations:[4], marker:"†", row:1, url:"https://dblp.org/pid/195/6406"},
+    {name:"Xi Xiao", affiliations:[5], row:1, url:"https://xixiaouab.github.io/"},
+    {name:"Kyujin Shim", affiliations:[6], row:2, url:"https://sites.google.com/view/kyujinshim/"},
+    {name:"Taeho Hwang", affiliations:[6], row:2, url:"https://scholar.google.com/citations?user=FKnl-IsAAAAJ&hl=ko"},
+    {name:"Sungeun Hong", affiliations:[7], row:2, url:"http://www.csehong.com/"},
+    {name:"Youngeun Kim", affiliations:[1], marker:"*", row:2, url:"https://lotusroot-kim.github.io/research_homepage/"}
   ],
   affiliations: [
     {id:1, name:"Korea University", row:1, logo:"assets/logos/korea-english-shield.png"},

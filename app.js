@@ -32,12 +32,12 @@
     }
   }
 
-  function safeUrl(value) {try {const url = new URL(value); return url.protocol === 'https:' ? url.href : null;} catch {return null;}}
+  function safeUrl(value,allowHttp=false) {try {const url = new URL(value); return url.protocol === 'https:'||(allowHttp&&url.protocol==='http:') ? url.href : null;} catch {return null;}}
   if (config.authors?.length) {
     $('authors').hidden = false;
     const rows = [...new Set(config.authors.map(author=>author.row || 1))];
     $('authors').innerHTML = rows.map(row=>`<div class="author-row">${config.authors.filter(author=>(author.row || 1)===row).map(author=>{
-      const url = safeUrl(author.url);
+      const url = safeUrl(author.url,true);
       const name = url ? `<a href="${escape(url)}" rel="noopener">${escape(author.name)}</a>` : escape(author.name);
       const affiliation = (author.affiliations || []).join(',');
       const suffix = `${affiliation}${author.marker ? `${affiliation ? ',' : ''}${author.marker}` : ''}`;
