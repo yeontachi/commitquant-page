@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#86001f">
   <title>CommitQuant · Commitment-Aware Quantization</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=b55a35c12808">
+  <link rel="stylesheet" href="style.css?v=0d9aff4788d0">
   <link rel="stylesheet" href="demo.css?v=c92c374cc664">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -23,7 +23,6 @@
   <script src="app.js?v=52fdf177482b" defer></script>
   <script src="hero-motion.js?v=f8c5458fcbf3" defer></script>
   <script src="replay.js?v=cb33da64f254" defer></script>
-  <script src="graph-motion.js?v=c36d3e0a8c55" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -110,7 +109,7 @@
         </div>
         <p class="discussion-math-note">Here, ℒ is masked-token CE and <em>m = c<sub>i</sub> − c<sub>j</sub></em> is the confidence margin at the selection cutoff. Under the paper’s local smoothness assumptions, a negative margin bound changes the selected positions even when the CE change is small.</p>
       </div>
-      <figure class="discussion-figure"><button type="button" class="figure-preview" data-figure="assets/figures/commitment-stability.svg" data-title="CE sensitivity and commitment stability" aria-label="Enlarge CE sensitivity and commitment stability graphs"><img src="assets/figures/commitment-stability.svg" alt="Left: measured quantization errors orthogonal to the CE gradient can change commitments despite small CE changes. Right: Vision has a lower mean absolute CE gradient but higher mean commitment discrepancy than Text." width="892" height="393" loading="lazy"><span class="figure-expand">Enlarge</span></button><figcaption><p><strong>Small CE change. Different commitments.</strong> The surface shows commitment changes under CE-gradient-orthogonal quantization errors.</p><p><strong class="vision-emphasis">Vision: smaller gradient, greater discrepancy.</strong> The modality means expose a sensitivity ranking that CE gradients alone can miss.</p></figcaption></figure>
+      <figure class="discussion-figure"><button type="button" class="figure-preview" data-figure="assets/figures/commitment-stability.svg" data-title="CE sensitivity and commitment stability" aria-label="Enlarge CE sensitivity and commitment stability graphs"><picture><source media="(max-width:620px)" srcset="assets/figures/commitment-stability-stacked.svg"><img src="assets/figures/commitment-stability.svg" alt="Left: measured quantization errors orthogonal to the CE gradient can change commitments despite small CE changes. Right: Vision has a lower mean absolute CE gradient but higher mean commitment discrepancy than Text." width="892" height="393" loading="lazy"></picture><span class="figure-expand">Enlarge</span></button><figcaption><p><strong>Small CE change. Different commitments.</strong> The surface shows commitment changes under CE-gradient-orthogonal quantization errors.</p><p><strong class="vision-emphasis">Vision: smaller gradient, greater discrepancy.</strong> The modality means expose a sensitivity ranking that CE gradients alone can miss.</p></figcaption></figure>
       <p class="discussion-takeaway"><strong>Takeaway</strong> Commitment discrepancy directly measures changes in the denoising decisions that loss gradients may overlook.</p>
     </section>
     <section class="main-results-section wrap" id="results" aria-labelledby="results-title">
