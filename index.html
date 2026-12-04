@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#86001f">
   <title>CommitQuant · Commitment-Aware Quantization</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0d9aff4788d0">
+  <link rel="stylesheet" href="style.css?v=520a46a54175">
   <link rel="stylesheet" href="demo.css?v=c92c374cc664">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -19,8 +19,8 @@
   </script>
   <script src="appendix-results.js?v=dc7c8ea715c9" defer></script>
   <script src="demo-data.js?v=3d0d07d08e67" defer></script>
-  <script src="site-config.js?v=e375385dc032" defer></script>
-  <script src="app.js?v=52fdf177482b" defer></script>
+  <script src="site-config.js?v=7515e94aa971" defer></script>
+  <script src="app.js?v=600441156507" defer></script>
   <script src="hero-motion.js?v=f8c5458fcbf3" defer></script>
   <script src="replay.js?v=cb33da64f254" defer></script>
 </head>
@@ -119,6 +119,24 @@
         <div class="table-scroll" role="region" aria-label="Main benchmark results" tabindex="0"><table id="benchmark-table"><caption class="sr-only">Complete appendix benchmark results for three models, five configurations, and nine methods</caption><thead><tr><th scope="col">Method</th><th scope="col">MMMU<span>Acc. ↑</span></th><th scope="col">MME<span>P + C ↑</span></th><th scope="col">AI2D<span>Acc. ↑</span></th><th scope="col">MMStar<span>Avg. ↑</span></th><th scope="col">POPE<span>F1 ↑</span></th><th scope="col">TextVQA<span>VQA ↑</span></th><th scope="col">SEED-I<span>Acc. ↑</span></th><th scope="col">Avg.<span>Rel. (%) ↑</span></th></tr></thead></table></div>
         <div class="main-table-note"><p><strong>Bold</strong>: best quantized result. <span class="table-ours-key"></span> CommitQuant (ours)</p><p>All quantized models use W4A4KV16. Avg.: mean of per-benchmark score ratios to the corresponding FP model (%).</p><p>DLLMQuant++: QuaRot-based variant. ∗: paper-based reimplementations. Dashes indicate unreported results.</p></div>
       </div>
+    </section>
+    <section class="citation-section wrap" id="citation" aria-labelledby="citation-title">
+      <div class="research-heading"><h2 id="citation-title">Citation</h2></div>
+      <div class="citation-card">
+        <div class="citation-card-header"><span class="small-label">BIBTEX</span><button class="button compact" type="button" id="copy-bibtex" disabled>Copy BibTeX</button></div>
+        <pre class="citation-code" tabindex="0" aria-label="CommitQuant BibTeX citation"><code id="bibtex-code">@misc{yeon2026commitquant,
+  title = {{CommitQuant}: Commitment-Aware Quantization for Multimodal Diffusion Language Models},
+  author = {Jaehyuk Yeon and Donghyun Lee and Zhuowei Li and
+            Linghan Xu and Xi Xiao and Kyujin Shim and
+            Taeho Hwang and Sungeun Hong and Youngeun Kim},
+  year = {2026},
+  eprint = {2611.35760},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2611.35760}
+}</code></pre>
+      </div>
+      <p class="citation-copy-status" id="citation-copy-status" role="status" aria-live="polite"></p>
     </section>
   </main>
   <dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-dialog-title"><div class="figure-dialog-header"><h2 id="figure-dialog-title">Research figure</h2><div class="figure-dialog-actions"><a class="button compact" id="figure-pdf" href="assets/figures/performance-overview.pdf" target="_blank" rel="noopener">Original PDF</a><button type="button" class="button compact" id="close-figure">Close</button></div></div><div class="figure-dialog-body"><img id="expanded-figure" alt=""></div></dialog>

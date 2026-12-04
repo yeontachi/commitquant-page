@@ -63,5 +63,21 @@
     const url=safeUrl(value),content=`${resourceIcons[icon]}<span>${label}</span>`,className=`button${icon==='paper'?' primary':''}`;
     return url ? `<a class="${className}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${content}</a>` : `<button class="${className}" type="button" disabled title="Link will be added later">${content}</button>`;
   }).join('');
+  const citation=$('bibtex-code'),copyCitation=$('copy-bibtex');
+  if(citation&&copyCitation){
+    if(config.bibtex)citation.textContent=config.bibtex;
+    copyCitation.disabled=false;
+    copyCitation.addEventListener('click',async()=>{
+      try{
+        await navigator.clipboard.writeText(citation.textContent);
+        copyCitation.textContent='Copied';
+        $('citation-copy-status').textContent='BibTeX copied to clipboard.';
+      }catch{
+        const range=document.createRange();range.selectNodeContents(citation);
+        const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+        $('citation-copy-status').textContent='Copy the selected BibTeX text using your browser’s Copy command.';
+      }
+    });
+  }
   renderResults();
 })();

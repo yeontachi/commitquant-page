@@ -23,5 +23,15 @@ window.CQ_CONFIG = {
   ],
   paperUrl: "https://arxiv.org/abs/2611.35760",
   codeUrl: "https://github.com/yeontachi/CommitQuant",
-  bibtex: ""
+  bibtex: `@misc{yeon2026commitquant,
+  title = {{CommitQuant}: Commitment-Aware Quantization for Multimodal Diffusion Language Models},
+  author = {Jaehyuk Yeon and Donghyun Lee and Zhuowei Li and
+            Linghan Xu and Xi Xiao and Kyujin Shim and
+            Taeho Hwang and Sungeun Hong and Youngeun Kim},
+  year = {2026},
+  eprint = {2611.35760},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2611.35760}
+}`
 };
